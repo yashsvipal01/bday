@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Bhumi ❤️</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body {
+  margin:0;
+  font-family:'Poppins',sans-serif;
+  background:#0b0b1a;
+  overflow-x:hidden;
+}
+
+/* Canvas */
+canvas {
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:-1;
+}
+
+/* Floating Hearts */
+.heart {
+  position:fixed;
+  bottom:-20px;
+  color:#ff4d8d;
+  animation:floatUp linear infinite;
+}
+@keyframes floatUp {
+  to {
+    transform:translateY(-100vh);
+    opacity:0;
+  }
+}
+
+/* Confetti */
+.confetti {
+  position:fixed;
+  top:-10px;
+  font-size:20px;
+  animation:fall 3s linear forwards;
+}
+@keyframes fall {
+  to {
+    transform:translateY(100vh);
+    opacity:0;
+  }
+}
+</style>
+
+</head>
+
+<body class="text-white">
+
+<canvas id="canvas"></canvas>
+
+<!-- NAVBAR -->
+
+<nav class="fixed top-0 w-full flex justify-between items-center px-4 md:px-8 py-4 bg-white/10 backdrop-blur-lg z-50">
+  <h1 class="font-bold text-lg md:text-xl">❤️ Bhumi</h1>
+  <div class="space-x-4 md:space-x-6 text-sm md:text-base">
+    <a href="#home">Home</a>
+    <a href="#gallery">Memories</a>
+    <a href="#surprise">Surprise</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+
+<section id="home" class="min-h-screen flex flex-col items-center justify-center text-center px-4">
+  <h1 class="text-4xl md:text-7xl font-bold mb-4">Happy Birthday Bhumi 💖</h1>
+  <p class="text-base md:text-xl mb-6">You are the most special person in my life ✨</p>
+
+  <button onclick="magic()" class="px-6 py-3 bg-pink-500 rounded-full hover:scale-110 transition">
+    Click for Magic ✨
+  </button>
+
+  <p id="heroMsg" class="mt-6 text-lg md:text-2xl hidden"></p>
+</section>
+
+<!-- SHAYRI -->
+
+<section class="py-20 text-center px-4">
+  <h2 class="text-2xl md:text-4xl mb-6">For You Bhumi 💌</h2>
+  <p id="typing" class="text-lg md:text-xl leading-relaxed"></p>
+
+  <button onclick="nextMsg()" class="mt-6 px-6 py-2 bg-purple-500 rounded-full">
+    Next Shayri 💕
+  </button>
+</section>
+
+<!-- GALLERY -->
+
+<section id="gallery" class="py-20 px-4">
+  <h2 class="text-3xl text-center mb-10">Our Beautiful Memories 📸</h2>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+    <img src="assets/IMG_1.jpg.jpeg" class="rounded-xl hover:scale-110 transition">
+    <img src="assets/IMG_2.jpg.jpeg" class="rounded-xl hover:scale-110 transition">
+    <img src="assets/IMG_3.jpg.jpeg" class="rounded-xl hover:scale-110 transition">
+    <img src="assets/IMG_4.jpg.jpeg" class="rounded-xl hover:scale-110 transition">
+    <img src="assets/IMG_5.jpg.jpeg" class="rounded-xl hover:scale-110 transition">
+    <img src="assets/IMG_6.jpg.jpeg" class="rounded-xl hover:scale-110 transition">
+  </div>
+</section>
+
+<!-- SURPRISE -->
+
+<section id="surprise" class="min-h-screen flex flex-col items-center justify-center text-center px-4">
+  <div onclick="openGift()" class="text-6xl md:text-8xl cursor-pointer hover:scale-110 transition">🎁</div>
+  <p class="mt-4">Tap to open surprise 💖</p>
+
+  <div id="surpriseBox" class="hidden mt-6 text-lg md:text-2xl">
+    Happy Birthday Bhumi ❤️🎉 <br>
+    You are my forever 💕
+  </div>
+</section>
+
+<!-- MUSIC -->
+
+<audio id="music" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+<button onclick="toggleMusic()" class="fixed bottom-5 right-5 bg-white/20 px-4 py-3 rounded-full">
+🎵
+</button>
+
+<!-- FOOTER -->
+
+<footer class="text-center py-6 text-sm md:text-base">
+Made with infinite ❤️ for Bhumi
+</footer>
+
+<script>
+// STAR BACKGROUND
+const canvas=document.getElementById("canvas");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let stars=Array(120).fill().map(()=>({
+  x:Math.random()*canvas.width,
+  y:Math.random()*canvas.height,
+  r:Math.random()*1.5
+}));
+
+function draw(){
+  ctx.fillStyle="#0b0b1a";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle="white";
+  stars.forEach(s=>{
+    ctx.beginPath();
+    ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fill();
+    s.y+=0.3;
+    if(s.y>canvas.height) s.y=0;
+  });
+}
+function animate(){ draw(); requestAnimationFrame(animate);}
+animate();
+
+// HEARTS
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=(3+Math.random()*3)+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+},400);
+
+// HERO
+function magic(){
+  document.getElementById("heroMsg").innerText="Bhumi, you are my everything ❤️";
+  document.getElementById("heroMsg").classList.remove("hidden");
+}
+
+// SHAYRI
+const msgs=[
+"तू साथ हो तो हर दिन त्योहार लगता है 💕",
+"तेरी मुस्कान मेरी सबसे बड़ी खुशी है 😊",
+"तुझसे ही मेरी दुनिया है भुमि ❤️",
+"तेरे बिना सब अधूरा लगता है 💫"
+];
+
+let index=0;
+
+function typeText(text){
+  let i=0;
+  document.getElementById("typing").innerHTML="";
+  let interval=setInterval(()=>{
+    document.getElementById("typing").innerHTML+=text[i];
+    i++;
+    if(i>=text.length) clearInterval(interval);
+  },40);
+}
+typeText(msgs[0]);
+
+function nextMsg(){
+  index=(index+1)%msgs.length;
+  typeText(msgs[index]);
+}
+
+// SURPRISE + CONFETTI
+function openGift(){
+  document.getElementById("surpriseBox").classList.remove("hidden");
+
+  for(let i=0;i<40;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.innerHTML="🎉";
+    c.style.left=Math.random()*100+"vw";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3000);
+  }
+}
+
+// MUSIC
+const music=document.getElementById("music");
+function toggleMusic(){
+  if(music.paused) music.play();
+  else music.pause();
+}
+
+// RESPONSIVE
+window.addEventListener("resize",()=>{
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+});
+</script>
+
+</body>
+</html>
